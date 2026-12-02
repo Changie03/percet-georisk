@@ -77,7 +77,7 @@ QR_FILE = "qr_pago.png"
 CORREO_CORPORATIVO = "oficina.tecnica.puh@outlook.com"
 WHATSAPP_NUMERO = "51981328639"
 WHATSAPP_COTIZACIONES = "51996025448"
-PRECIO_PACK_PEN = 39
+PRECIO_PACK_PEN = "33.99"
 
 CODIGOS_UN_SOLO_USO = {
     "PE4K9M2", "PE7R2X8", "PE1B8V4", "PE9T3L6", "PE5W0Z1", "PE2D7N9", "PE8F4C3", "PE6H1P5", "PE3J9Q7", "PE0S5K8",
@@ -261,14 +261,17 @@ TEXTOS = {
         "chart_div_right": "TENDENCIA (D8-D14) ▶",
         "dl_csv": "📥 DESCARGAR MATRIZ 14 DÍAS (EXCEL / CSV)",
         "dl_pdf": "📄 EXPORTAR INFORME TÉCNICO PDF (1 HOJA)",
-        "pack_badge_txt": "PACK TÉCNICO (PDF + CSV) · S/ 39 · CÓDIGO DE UN SOLO USO",
+        "pack_badge_txt": f"PACK TÉCNICO (PDF + CSV) · S/ {PRECIO_PACK_PEN} · CÓDIGO DE UN SOLO USO",
         "pack_unlocked_txt": "✅ Pack Técnico (PDF + CSV) desbloqueado con código ({codigo}).",
-        "qr_modal_sub": "Incluye <b>Informe PDF (1 hoja)</b> + <b>Matriz CSV/Excel (14 días)</b> con un solo pago de <b>S/ 39</b> (código de un solo uso).",
-        "qr_step_1": "1. Escanea el QR y paga <b>S/ 39</b>.",
+        "qr_modal_title": f"PACK TÉCNICO<br>PERCET · S/ {PRECIO_PACK_PEN}",
+        "qr_box_caption": f"PACK PDF + CSV · S/ {PRECIO_PACK_PEN}",
+        "qr_modal_sub": f"Incluye <b>Informe PDF (1 hoja)</b> + <b>Matriz CSV/Excel (14 días)</b> con un solo pago de <b>S/ {PRECIO_PACK_PEN}</b> (código de un solo uso).",
+        "qr_step_1": f"1. Escanea el QR y paga <b>S/ {PRECIO_PACK_PEN}</b>.",
         "qr_step_2": "2. Envía tu comprobante por WhatsApp para recibir tu código de un solo uso.",
         "qr_step_3": "3. Ingresa aquí tu código de desbloqueo (solo 1 uso):",
         "qr_btn_wa": "📲 ENVIAR COMPROBANTE POR WHATSAPP",
         "qr_code_label": "CÓDIGO DE DESBLOQUEO (UN SOLO USO):",
+        "qr_code_placeholder": "Ej. PE7M4Q9",
         "qr_unlock_btn": "🔓 DESBLOQUEAR PACK (PDF + CSV)",
         "qr_code_err": "⚠️ Código no válido o ya utilizado. Solicita un código nuevo por WhatsApp tras confirmar el pago.",
         "qr_missing_file": "Sube el archivo qr_pago.png a tu repositorio para mostrar aquí tu código QR.",
@@ -375,14 +378,17 @@ TEXTOS = {
         "chart_div_right": "TREND (D8-D14) ▶",
         "dl_csv": "📥 DOWNLOAD 14-DAY MATRIX (EXCEL / CSV)",
         "dl_pdf": "📄 EXPORT TECHNICAL PDF REPORT (1 PAGE)",
-        "pack_badge_txt": "TECHNICAL PACK (PDF + CSV) · S/ 39 · SINGLE-USE CODE",
+        "pack_badge_txt": f"TECHNICAL PACK (PDF + CSV) · S/ {PRECIO_PACK_PEN} · SINGLE-USE CODE",
         "pack_unlocked_txt": "✅ Technical Pack (PDF + CSV) unlocked with code ({codigo}).",
-        "qr_modal_sub": "Includes <b>1-Page PDF Report</b> + <b>14-Day CSV/Excel Matrix</b> with a single payment of <b>S/ 39</b> (single-use code).",
-        "qr_step_1": "1. Scan the QR code and pay <b>S/ 39</b>.",
+        "qr_modal_title": f"TECHNICAL PACK<br>PERCET · S/ {PRECIO_PACK_PEN}",
+        "qr_box_caption": f"PDF + CSV PACK · S/ {PRECIO_PACK_PEN}",
+        "qr_modal_sub": f"Includes <b>1-Page PDF Report</b> + <b>14-Day CSV/Excel Matrix</b> with a single payment of <b>S/ {PRECIO_PACK_PEN}</b> (single-use code).",
+        "qr_step_1": f"1. Scan the QR code and pay <b>S/ {PRECIO_PACK_PEN}</b>.",
         "qr_step_2": "2. Send your payment receipt via WhatsApp to receive your single-use code.",
         "qr_step_3": "3. Enter your unlock code here (single use only):",
         "qr_btn_wa": "📲 SEND RECEIPT VIA WHATSAPP",
         "qr_code_label": "UNLOCK CODE (SINGLE USE):",
+        "qr_code_placeholder": "e.g. PE7M4Q9",
         "qr_unlock_btn": "🔓 UNLOCK PACK (PDF + CSV)",
         "qr_code_err": "⚠️ Invalid or already used code. Request a new code via WhatsApp after payment confirmation.",
         "qr_missing_file": "Upload qr_pago.png to your repository to display your QR code here.",
@@ -1578,14 +1584,14 @@ with st.sidebar:
     modo_enso = st.toggle(T["enso_label"], value=True, help=T["enso_help"])
     st.caption(f"📌 **{T['enso_mode_active'] if modo_enso else T['enso_mode_base']}**")
 
-# 6. MODAL DE PAGO CON QR (qr_pago.png) Y CÓDIGOS DE UN SOLO USO PARA DESBLOQUEAR EL PACK (S/ 39)
+# 6. MODAL DE PAGO CON QR (qr_pago.png) Y CÓDIGOS DE UN SOLO USO PARA DESBLOQUEAR EL PACK (S/ 33.99 - ES & EN)
 @st.dialog(" ")
 def mostrar_modal_pago_pack():
     logo_html = f'<img src="data:image/png;base64,{LOGO_B64}" class="modal-brand-logo">' if LOGO_B64 else ""
     st.markdown(f"""
     <div class="modal-brand-header">
         {logo_html}
-        <div class="modal-brand-title">PACK TÉCNICO<br>PERCET · S/ {PRECIO_PACK_PEN}</div>
+        <div class="modal-brand-title">{T['qr_modal_title']}</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1605,8 +1611,8 @@ def mostrar_modal_pago_pack():
     if QR_B64:
         st.markdown(f"""
         <div class="qr-box-center">
-            <img src="data:image/png;base64,{QR_B64}" alt="QR de Pago PERCET">
-            <span style="font-size:0.75rem; font-weight:900; margin-top:6px;">PACK PDF + CSV · S/ {PRECIO_PACK_PEN}</span>
+            <img src="data:image/png;base64,{QR_B64}" alt="QR Payment PERCET">
+            <span style="font-size:0.75rem; font-weight:900; margin-top:6px;">{T['qr_box_caption']}</span>
         </div>
         """, unsafe_allow_html=True)
     else:
@@ -1627,7 +1633,11 @@ def mostrar_modal_pago_pack():
     link_pago_wa = f"https://wa.me/{WHATSAPP_NUMERO}?text={urllib.parse.quote(msg_pago_wa)}"
     st.link_button(T["qr_btn_wa"], link_pago_wa, use_container_width=True)
 
-    codigo_ingresado = st.text_input(T["qr_code_label"], placeholder="Ej. PE7M4Q9", max_chars=20).strip().upper()
+    codigo_ingresado = st.text_input(
+        T["qr_code_label"],
+        placeholder=T["qr_code_placeholder"],
+        max_chars=20
+    ).strip().upper()
     if st.button(T["qr_unlock_btn"], type="primary", use_container_width=True):
         usados_actuales = st.session_state.codigos_usados.union(cargar_codigos_usados_disco())
         st.session_state.codigos_usados = usados_actuales
@@ -2493,11 +2503,18 @@ if st.session_state.disparar_pdf_ahora:
     st.session_state.disparar_pdf_ahora = False
     disparar_pdf_infografia_una_hoja()
 
-cabecera_csv = (
-    f"# PERCET GeoRisk - Informe Tecnico Referencial | ID: {codigo_unico_id}\n"
-    f"# Proyecto: {nombre_proyecto} | Rubro: {nombre_rubro_activo} | Umbral: {umbral_critico} {UNIT_MM}\n"
-    f"# Coordenada: Lat {lat_actual}, Lon {lon_actual} | Fuente: Weather data by Open-Meteo.com (CC BY 4.0)\n"
-)
+if LANG == "ES":
+    cabecera_csv = (
+        f"# PERCET GeoRisk - Informe Tecnico Referencial | ID: {codigo_unico_id}\n"
+        f"# Proyecto: {nombre_proyecto} | Rubro: {nombre_rubro_activo} | Umbral: {umbral_critico} {UNIT_MM}\n"
+        f"# Coordenada: Lat {lat_actual}, Lon {lon_actual} | Fuente: Weather data by Open-Meteo.com (CC BY 4.0)\n"
+    )
+else:
+    cabecera_csv = (
+        f"# PERCET GeoRisk - Referential Technical Report | ID: {codigo_unico_id}\n"
+        f"# Project: {nombre_proyecto} | Sector: {nombre_rubro_activo} | Threshold: {umbral_critico} {UNIT_MM}\n"
+        f"# Coordinates: Lat {lat_actual}, Lon {lon_actual} | Source: Weather data by Open-Meteo.com (CC BY 4.0)\n"
+    )
 csv_data = (cabecera_csv + df_mostrar.to_csv(index=False)).encode('utf-8-sig')
 
 estado_pack_html = (
